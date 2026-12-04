@@ -1,0 +1,6 @@
+Demostración local de FitLife Tracker.
+Duración: 319 segundos. Sin audio; utiliza textos explicativos.
+Primera parte: grabación real de acceso, panel y registros.
+Segunda parte: capturas reales y explicación de CRUD, arquitectura, datos y pruebas.
+La grabación inicial se recuperó después del cierre de la app; la segunda parte completa la explicación.
+La demostración desde una URL pública sigue pendiente de despliegue.

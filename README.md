@@ -1,95 +1,128 @@
-# FitLife-Tracker-WEB-Trabajo-Final
-1. Propósito del Sitio Web
+# FitLife Tracker
 
-El sitio web de FitLife Tracker presenta de manera clara y moderna la información principal del proyecto. Su objetivo es mostrar las funciones, diseño y contenido relacionado con la propuesta, utilizando buenas prácticas de HTML y CSS.
+Repositorio: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 
-2. Estructura del Proyecto
+Versión Full-Stack revisada el 3 de diciembre de 2026.
 
-El sitio está compuesto por 5 páginas, todas conectadas mediante un menú de navegación:
+Aplicación Full-Stack de seguimiento personal de ejercicio, alimentación y sueño.
+Conserva el logo y la paleta del proyecto original: coral `#FF5F5F`,
+naranja `#FFA733`, crema `#FFE7C4` y gris `#333333`.
 
-index.html – Página principal
+## Ejecutar en tu computadora
 
-acerca.html – Información sobre el proyecto
+Instala Node.js 22 o posterior. Abre una terminal en esta carpeta y ejecuta:
 
-nutricion.html – Ayuda en Alimentos
+```bash
+npm ci
+npm start
+```
 
-blog.html – Tips y Ayuda para empezar en el mundo del ejercicio
+Abre http://localhost:3000 y pulsa **Crea una cuenta**. No hay una contraseña
+compartida ni usuarios precargados en el paquete. No se abre haciendo doble clic
+en index.html: el servidor debe estar funcionando.
 
-contacto.html – Formulario de contacto
+En Windows también puedes ejecutar `Iniciar-FitLife.cmd`. La primera ejecución
+descarga las dependencias. Mantén abierta la terminal mientras utilizas el sitio.
 
-Carpetas adicionales:
+Sin configuración adicional utiliza PostgreSQL embebido mediante PGlite y guarda
+los datos en `.data/database.tar`. Es un modo de desarrollo de un solo proceso:
+después de cada escritura confirmada se guarda una instantánea local. Para
+producción se exige un servidor PostgreSQL mediante `DATABASE_URL`.
 
-css/estilos.css – Archivo de estilos
+Si quieres conservar la sesión al reiniciar el servidor, copia `.env.example`
+a `.env` y sustituye `JWT_SECRET` por un valor aleatorio:
 
-img/ – Carpeta de imágenes (logo e imágenes utilizadas)
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
 
-3. Tecnologías Utilizadas
+Sin un secreto configurado, los datos se conservan pero debes iniciar sesión de
+nuevo después de reiniciar. No subas `.env` ni `.data` a GitHub.
 
-HTML5 – Estructura del sitio
+## Funciones
 
-CSS – Estilos y diseño visual
+- Registro, inicio y cierre de sesión; JWT de 8 horas en cookie HttpOnly.
+- CRUD de actividades, comidas y descanso, privado por usuario.
+- Resumen diario y gráfica de actividad de los últimos siete días.
+- Búsqueda por texto o fecha y edición de metas personales.
+- Validaciones de formularios y API; confirmación antes de eliminar.
+- Interfaz adaptable con etiquetas accesibles, navegación por teclado y mensajes de error.
 
-JavaScript – Validaciones o interactividad 
+Las calorías se introducen manualmente. No existe una base externa de alimentos,
+integración con relojes, recuperación de contraseña ni verificación de correo.
+Las metas son preferencias personales, no recomendaciones clínicas.
 
-Google Fonts – Tipografías Poppins e Inter
+## Organización
 
- 4. Diseño del Sitio
- Paleta de colores
+```text
+FitLife-Tracker/
+  backend/
+    src/             servidor, rutas, validación, conexión y esquema SQL
+    test/            pruebas de integración
+  frontend/          HTML, CSS, JavaScript y logo original
+  docs/              informe, manual, documentación técnica y evidencias
+  package.json       dependencias y comandos
+  package-lock.json  versiones reproducibles
+  render.yaml        configuración de publicación
+  .env.example       variables de entorno
+```
 
-Coral: #FF5F5F
+Se eligió JavaScript nativo para el frontend, permitido por la consigna.
+Express sirve la interfaz y la API desde el mismo origen; no se necesita
+compilar un frontend separado.
 
-Naranja: #FFA733
+## Pruebas
 
-Amarillo claro: #FFE7C4
+```bash
+npm test
+npm audit
+```
 
-Crema: #FFF8F3
+Se ejecutaron 18 pruebas de integración, todas aprobadas: autenticación,
+validación, CRUD en las tres entidades, aislamiento de cuentas, SQL
+parametrizado, perfil, persistencia y cierre de sesión.
+También se verificó el flujo en Chrome a 1440 × 1050 y 390 × 844, sin errores
+JavaScript ni desbordamiento horizontal. Las capturas usan datos ilustrativos.
+La configuración de PostgreSQL remoto está preparada, pero no se ejecutó un
+despliegue público ni pruebas sobre una instancia remota.
 
-Negro suave: #333333
+## Publicación: pasos pendientes
 
-Tipografía
+1. El repositorio de GitHub indicado arriba conserva el historial del proyecto.
+2. El código se organiza en frontend/, backend/ y docs/.
+3. Crear una cuenta en Render y conectar el repositorio.
+4. Crear un Blueprint usando `render.yaml`. Revisar el costo del plan antes de
+   aceptarlo. No se ha contratado ningún servicio.
+5. Render proporciona `RENDER_EXTERNAL_URL`, que la aplicación usa como origen
+   HTTPS automáticamente. Para un dominio propio configura `APP_ORIGIN` con
+   la URL exacta sin `/` final. Render genera el secreto JWT y conecta la base.
+6. Ejecutar el despliegue; comprobar `/api/health`, registro, login y los tres CRUD.
+7. Crear una cuenta exclusiva de evaluación y compartir sus datos con el profesor
+   por un canal privado, junto con la URL pública.
+8. Añadir el enlace del repositorio y la URL al informe. Completar el video con
+   una demostración desde la URL pública.
 
-Poppins (títulos)
+**Estado de publicación:** el código está preparado para el repositorio indicado.
+La URL pública y el acceso de evaluación se completarán al conectar Render.
+El Blueprint selecciona planes Free. La base gratuita de Render expira a los
+30 días: debe migrarse o cambiarse de plan para mantener disponible el proyecto
+después de ese plazo. El servidor puede tardar aproximadamente un minuto al
+reactivarse. Condiciones: https://render.com/docs/free.
 
-Inter (texto)
+## Documentos
 
-Estilo visual
+- `docs/Informe-proyecto.pdf`: planificación, arquitectura, MER, pruebas y conclusiones.
+- `docs/Manual-usuario.pdf`: guía ilustrada de uso.
+- `docs/Documentacion-tecnica.pdf`: instalación, endpoints, datos y despliegue.
+- `docs/ESTADO-ENTREGA.md`: relación entre la consigna y lo entregado.
+- `docs/capturas/`: evidencias de la interfaz funcionando.
 
-Diseño limpio y minimalista
+## Referencias
 
-Bordes redondeados
-
-Tarjetas con sombra
-
-Navegación clara y consistente
-
-5. Cómo Ejecutar el Proyecto
-
-Descarga el archivo y extraelo
-
-Abre index.html en cualquier navegador: Chrome, Firefox, Edge o Safari.
-
-Asegúrate de que la carpeta img esté en el mismo nivel que el resto de los archivos.
-
-Y ya estaria.
-
-6. Navegación del Sitio
-
-El menú superior permite moverse fácilmente entre las páginas:
-
-Inicio – Introducción y presentación general
-
-Acerca – Propósito del proyecto
-
-Nutricion – Ayuda En Alimentacion
-
-Blog – Tips y Ayuda
-
-Contacto – Formulario para mensajes
-
-7. Tecnologias Utilizadas
-
-Se usaron Visual Studio y mi computadora personal
-
- 8. Conclusión
-
-Este proyecto demuestra el uso correcto de HTML, CSS y diseño web básico para crear un sitio organizado, funcional y visualmente atractivo. El sitio web FitLife Tracker responde a la estructura solicitada en el curso y presenta una interfaz clara y fácil de navegar.
+- Consigna: Proyecto Final del Curso Full-Stack.pdf, proporcionada por el estudiante.
+- Identidad visual: Mi Web (1).zip y Presentación de FitLife Tracker (1).pdf.
+- Express: https://expressjs.com/
+- PostgreSQL: https://www.postgresql.org/docs/
+- PGlite y persistencia: https://pglite.dev/docs/filesystems
+- JWT: https://www.rfc-editor.org/rfc/rfc7519
+- Render Blueprints: https://render.com/docs/infrastructure-as-code
