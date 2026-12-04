@@ -1,39 +1,40 @@
-# Estado de entrega · 20 de octubre de 2026
+# Estado de entrega · 3 de diciembre de 2026
 
-## Implementado y verificado localmente
+## Implementado y verificado
 
 | Requisito | Evidencia |
 |---|---|
-| Frontend responsivo, navegación y validación | `frontend/`; capturas de escritorio y móvil |
-| API REST y manejo de errores | `backend/src/app.js` y `validation.js` |
-| JWT y protección de rutas | cookie HttpOnly, verificación por ruta, pruebas de acceso |
-| CRUD completo | ejercicio, alimentación y descanso |
-| Base persistente, PK, FK y restricciones | `backend/src/schema.sql`; prueba de cierre/reapertura |
+| Frontend responsivo, navegación y validación | frontend/; capturas de escritorio y móvil |
+| API REST, JWT y rutas protegidas | backend/src/app.js y validation.js |
+| CRUD completo | ejercicio, alimentación y descanso, privados por cuenta |
+| Base persistente, PK, FK y restricciones | backend/src/schema.sql; pruebas de persistencia |
 | Arquitectura, navegación y MER | Informe-proyecto.pdf |
 | Esquema y diccionario de datos | Documentacion-tecnica.pdf |
-| Pruebas funcionales | 16/16 pruebas API; flujo en Chrome escritorio/móvil |
-| Documentación y manual separados | tres documentos PDF en `docs/` |
+| Pruebas funcionales | 18 pruebas locales; CI aprobada con PGlite y PostgreSQL 17 |
+| Documentación y manual separados | tres PDF en docs/ |
+| Código en GitHub | repositorio publicado con historial conservado |
+| Video local | docs/video/FitLife-demostracion-local.webm; falta evidencia pública |
 
-## Pendiente antes de entregar al profesor
+Repositorio: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 
-- Completar autor, matrícula, curso/sección y profesor en la portada si se requieren.
-- Crear repositorio en GitHub y subir el código.
-- Crear el servicio de alojamiento y la base de datos PostgreSQL remota.
-- Configurar APP_ORIGIN, DATABASE_URL y JWT_SECRET.
-- Verificar el flujo completo sobre HTTPS en la URL pública.
-- Crear una cuenta de evaluación y compartir el acceso de forma privada.
-- Añadir URL pública y enlace de repositorio a la documentación.
-- Completar la evidencia audiovisual con la aplicación pública.
+Pruebas: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final/actions/runs/47237376026
 
-La demostración y capturas locales no acreditan un despliegue en internet.
-No se han creado cuentas externas, contratado servicios ni publicado información.
+## Pendiente para completar la entrega
 
-## Alcance de la verificación
+- Iniciar sesión en Render y conectar el repositorio; crear web y PostgreSQL con render.yaml.
+- Verificar registro, sesión, los tres CRUD y persistencia sobre la URL HTTPS pública.
+- Crear una cuenta de evaluación y compartir sus credenciales en privado.
+- Incorporar la URL pública al informe y a la demostración en video.
+- Completar los datos académicos de portada que solicite el docente.
 
-API: Node.js 24 y PGlite 0.5.10, 16 pruebas aprobadas, 0 fallos.
-Navegador: Google Chrome, escritorio 1440 × 1050 y emulación móvil 390 × 844.
-No se ha probado en un teléfono físico, Safari ni Firefox.
-Auditoría de npm: 0 vulnerabilidades reportadas en la revisión realizada.
+La configuración usa planes gratuitos. La base de Render expira a los 30 días;
+el mantenimiento posterior requiere migración o cambio de plan.
 
-Los valores y nombres de las capturas son ejemplos de prueba, no datos reales
-de salud ni recomendaciones personalizadas.
+## Alcance de la evidencia
+
+API local: 18 pruebas aprobadas. GitHub Actions: PostgreSQL 17 y PGlite aprobados.
+Auditoría npm del 3 de diciembre: cero vulnerabilidades reportadas.
+Interfaz revisada en octubre: Chrome a 1440 × 1050 y 390 × 844, nueve capturas.
+No se ha probado en teléfono físico, Safari ni Firefox.
+Los datos de las capturas son ficticios. La prueba de PostgreSQL en CI no
+equivale a la validación del alojamiento público, que sigue pendiente.

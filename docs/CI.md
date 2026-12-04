@@ -14,3 +14,6 @@ Nunca uses la base de datos de usuarios para ejecutar la suite.
 
 La ejecución local del 3 de diciembre de 2026 aprobó las 18 pruebas.
 Los resultados en GitHub se consultan en la pestaña Actions del repositorio.
+
+Ejecución verificada y aprobada en ambos motores:
+https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final/actions/runs/47237376026

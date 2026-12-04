@@ -83,8 +83,8 @@ validación, CRUD en las tres entidades, aislamiento de cuentas, SQL
 parametrizado, perfil, persistencia y cierre de sesión.
 También se verificó el flujo en Chrome a 1440 × 1050 y 390 × 844, sin errores
 JavaScript ni desbordamiento horizontal. Las capturas usan datos ilustrativos.
-La configuración de PostgreSQL remoto está preparada, pero no se ejecutó un
-despliegue público ni pruebas sobre una instancia remota.
+GitHub Actions aprobó también la suite con PostgreSQL 17 y PGlite en entornos
+aislados. Consulta `docs/CI.md`. El alojamiento público aún no está desplegado.
 
 ## Publicación: pasos pendientes
 
@@ -102,7 +102,7 @@ despliegue público ni pruebas sobre una instancia remota.
 8. Añadir el enlace del repositorio y la URL al informe. Completar el video con
    una demostración desde la URL pública.
 
-**Estado de publicación:** el código está preparado para el repositorio indicado.
+**Estado de publicación:** el código está publicado en el repositorio indicado.
 La URL pública y el acceso de evaluación se completarán al conectar Render.
 El Blueprint selecciona planes Free. La base gratuita de Render expira a los
 30 días: debe migrarse o cambiarse de plan para mantener disponible el proyecto
