@@ -17,3 +17,7 @@ Los resultados en GitHub se consultan en la pestaña Actions del repositorio.
 
 Ejecución verificada y aprobada en ambos motores:
 https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final/actions/runs/47237376026
+
+Revisión del 6 de diciembre: suite ampliada a 22 pruebas, todas aprobadas localmente.
+Se añadieron propietario/id no confiables, cabeceras y archivos privados, bloqueo
+de escrituras entre orígenes y límite de intentos de autenticación.

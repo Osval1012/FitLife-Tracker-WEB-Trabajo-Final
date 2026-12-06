@@ -82,7 +82,7 @@ npm test
 npm audit
 ```
 
-Se ejecutaron 18 pruebas de integración, todas aprobadas: autenticación,
+Se ejecutaron 22 pruebas de integración, todas aprobadas: autenticación,
 validación, CRUD en las tres entidades, aislamiento de cuentas, SQL
 parametrizado, perfil, persistencia y cierre de sesión.
 También se verificó el flujo en Chrome a 1440 × 1050 y 390 × 844, sin errores

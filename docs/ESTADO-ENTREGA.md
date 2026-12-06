@@ -16,7 +16,7 @@ Código: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 | Planificación, arquitectura, navegación y MER | Informe-proyecto.pdf |
 | Diccionario de datos y endpoints | Documentacion-tecnica.pdf |
 | Manual de usuario | Manual-usuario.pdf |
-| Pruebas locales y CI | 18 pruebas; PGlite y PostgreSQL 17 aprobados |
+| Pruebas locales y CI | 22 pruebas; PGlite y PostgreSQL 17 aprobados |
 | Pruebas del despliegue público | PRUEBAS-PUBLICAS.json; capturas 10 a 16 |
 | Código publicado | GitHub, con historial original conservado |
 | Video | video/FitLife-demostracion-final.webm |
