@@ -106,11 +106,61 @@ test('Production cookies require HTTPS and health checks query the database',asy
     assert.equal((await fetch(root+'/health')).status,200);
   }finally{await new Promise(r=>listener.close(r));}
 });
-test('Data survives database close and reopen',async()=>{
-  await db.close();db=await connectDatabase(databaseOptions());
-  const {rows}=await db.query('SELECT name FROM users WHERE id=$1',[userId]);assert.equal(rows[0].name,'Ana Nueva');
-});
 test('Logout clears the browser session cookie',async()=>{
   const r=await request('/auth/logout',{method:'POST',data:{}});
   assert.equal(r.status,204);assert.match(r.cookie,/Expires=Thu, 01 Jan 1970/);
+});
+
+test('Client-supplied owner and identifier cannot overwrite another account',async()=>{
+  const r=await request('/workouts',{method:'POST',session:otherCookie,data:{...samples.workouts,id:userId,user_id:userId}});
+  assert.equal(r.status,201);
+  assert.notEqual(r.body.user_id,userId);
+  assert.notEqual(r.body.id,userId);
+  assert.equal((await request('/workouts/'+r.body.id)).status,404);
+  const update=await request('/workouts/'+r.body.id,{method:'PUT',session:otherCookie,data:{...samples.workouts,user_id:userId}});
+  assert.equal(update.body.user_id,r.body.user_id);
+});
+
+test('Security headers and sensitive project files are not exposed',async()=>{
+  const response=await fetch(base.replace(/\/api$/,'/'));
+  assert.equal(response.status,200);
+  assert.match(response.headers.get('content-security-policy'),/script-src 'self'/);
+  assert.match(response.headers.get('content-security-policy'),/frame-ancestors 'self'/);
+  assert.equal(response.headers.get('x-content-type-options'),'nosniff');
+  assert.equal(response.headers.get('x-powered-by'),null);
+  const profile=await fetch(base+'/me',{headers:{Cookie:cookie}});
+  assert.equal(profile.status,200);
+  assert.equal(profile.headers.get('cache-control'),'no-store');
+  for(const path of ['/.env','/.git/config','/backend/src/schema.sql','/.private/acceso-evaluacion.json']){
+    const r=await fetch(base.replace(/\/api$/,'')+path);
+    assert.equal(r.status,404,path);
+  }
+});
+
+test('Cross-origin requests cannot register, update or delete',async()=>{
+  const headers={Origin:'https://untrusted.example'};
+  assert.equal((await request('/auth/register',{method:'POST',headers,data:{name:'Cross Origin',email:'cross@example.test',password:'Secure12345!'}})).status,403);
+  assert.equal((await request('/me',{method:'PUT',headers,data:{name:'Modified',exercise_goal:40,sleep_goal:8}})).status,403);
+  assert.equal((await request('/workouts/00000000-0000-0000-0000-000000000000',{method:'DELETE',headers})).status,403);
+  assert.equal((await request('/auth/logout',{method:'POST',headers:{Origin:'null'},data:{}})).status,403);
+});
+
+test('Authentication request limit rejects excess attempts',async()=>{
+  const limited=createApp({db,secret,rateLimitEnabled:true});
+  const listener=await new Promise(resolve=>{const s=limited.listen(0,'127.0.0.1',()=>resolve(s));});
+  try{
+    const endpoint=`http://127.0.0.1:${listener.address().port}/api/auth/login`;
+    for(let i=0;i<60;i++){
+      const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'absent@example.test',password:'wrong'})});
+      assert.equal(r.status,401);
+    }
+    const blocked=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:'absent@example.test',password:'wrong'})});
+    assert.equal(blocked.status,429);
+    assert.ok(Number(blocked.headers.get('retry-after'))>0);
+  }finally{await new Promise(r=>listener.close(r));}
+});
+
+test('Data survives database close and reopen',async()=>{
+  await db.close();db=await connectDatabase(databaseOptions());
+  const {rows}=await db.query('SELECT name FROM users WHERE id=$1',[userId]);assert.equal(rows[0].name,'Ana Nueva');
 });

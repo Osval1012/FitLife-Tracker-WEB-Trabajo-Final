@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-06",
+  "https": true,
+  "login": 200,
+  "cookie": {
+    "httpOnly": true,
+    "secure": true,
+    "sameSite": true
+  },
+  "crossOriginRejected": 403,
+  "secretPaths": {
+    "/.env": 404,
+    "/.git/config": 404,
+    "/backend/src/schema.sql": 404,
+    "/.private/acceso-evaluacion.json": 404
+  }
+}
