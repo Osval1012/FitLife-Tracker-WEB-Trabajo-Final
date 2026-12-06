@@ -1,0 +1,14 @@
+{
+  "date": "2026-12-05",
+  "origin": "https://fitlife-tracker-ho8l.onrender.com",
+  "results": [
+    "Base de datos accesible",
+    "Rutas privadas protegidas",
+    "Registro y cookie HTTPS",
+    "Inicio y cierre de sesión",
+    "workouts: crear, listar, consultar, editar y eliminar",
+    "meals: crear, listar, consultar, editar y eliminar",
+    "sleep: crear, listar, consultar, editar y eliminar",
+    "Validación de entradas"
+  ]
+}

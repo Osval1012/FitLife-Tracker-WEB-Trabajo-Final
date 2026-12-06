@@ -2,7 +2,11 @@
 
 Repositorio: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 
-Versión Full-Stack revisada el 3 de diciembre de 2026.
+**Aplicación pública:** https://fitlife-tracker-ho8l.onrender.com
+
+Osvaldo Cruz Ayala · Ciencia en Computadoras · Profesora Milagros Donato
+
+Entrega revisada el 6 de diciembre de 2026.
 
 Aplicación Full-Stack de seguimiento personal de ejercicio, alimentación y sueño.
 Conserva el logo y la paleta del proyecto original: coral `#FF5F5F`,
@@ -84,30 +88,26 @@ parametrizado, perfil, persistencia y cierre de sesión.
 También se verificó el flujo en Chrome a 1440 × 1050 y 390 × 844, sin errores
 JavaScript ni desbordamiento horizontal. Las capturas usan datos ilustrativos.
 GitHub Actions aprobó también la suite con PostgreSQL 17 y PGlite en entornos
-aislados. Consulta `docs/CI.md`. El alojamiento público aún no está desplegado.
+aislados. Consulta `docs/CI.md`. La API publicada también aprobó registro, sesión, validación y CRUD en los tres módulos el 5 de diciembre; evidencia en `docs/PRUEBAS-PUBLICAS.json`.
 
-## Publicación: pasos pendientes
+## Publicación completada
 
-1. El repositorio de GitHub indicado arriba conserva el historial del proyecto.
-2. El código se organiza en frontend/, backend/ y docs/.
-3. Crear una cuenta en Render y conectar el repositorio.
-4. Crear un Blueprint usando `render.yaml`. Revisar el costo del plan antes de
-   aceptarlo. No se ha contratado ningún servicio.
-5. Render proporciona `RENDER_EXTERNAL_URL`, que la aplicación usa como origen
-   HTTPS automáticamente. Para un dominio propio configura `APP_ORIGIN` con
-   la URL exacta sin `/` final. Render genera el secreto JWT y conecta la base.
-6. Ejecutar el despliegue; comprobar `/api/health`, registro, login y los tres CRUD.
-7. Crear una cuenta exclusiva de evaluación y compartir sus datos con el profesor
-   por un canal privado, junto con la URL pública.
-8. Añadir el enlace del repositorio y la URL al informe. Completar el video con
-   una demostración desde la URL pública.
+- Web: https://fitlife-tracker-ho8l.onrender.com
+- Repositorio: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
+- Alojamiento: Render, servicio Node.js y PostgreSQL 18 en Oregon.
+- Configuración reproducible: `render.yaml`; `/api/health` comprueba conexión a la base.
+- El origen HTTPS se obtiene de `RENDER_EXTERNAL_URL`. Para un dominio propio,
+  establece `APP_ORIGIN`. Render genera `JWT_SECRET` y proporciona `DATABASE_URL`.
+- Evaluación: cuenta con datos ficticios; credenciales en archivo privado separado,
+  nunca en GitHub. También se puede crear una cuenta desde la web.
 
-**Estado de publicación:** el código está publicado en el repositorio indicado.
-La URL pública y el acceso de evaluación se completarán al conectar Render.
-El Blueprint selecciona planes Free. La base gratuita de Render expira a los
-30 días: debe migrarse o cambiarse de plan para mantener disponible el proyecto
-después de ese plazo. El servidor puede tardar aproximadamente un minuto al
-reactivarse. Condiciones: https://render.com/docs/free.
+El plan Free puede tardar cerca de un minuto al despertar. La base gratuita
+expira a los 30 días desde su creación, el 5 de diciembre de 2026. Debe migrarse
+o cambiarse de plan antes de su vencimiento si se necesita conservar el servicio.
+Condiciones del proveedor: https://render.com/docs/free.
+
+Para reproducir el despliegue en otra cuenta: conectar este repositorio en Render,
+crear un Blueprint desde `render.yaml` y verificar `/api/health` y los flujos de usuario.
 
 ## Documentos
 
@@ -115,7 +115,9 @@ reactivarse. Condiciones: https://render.com/docs/free.
 - `docs/Manual-usuario.pdf`: guía ilustrada de uso.
 - `docs/Documentacion-tecnica.pdf`: instalación, endpoints, datos y despliegue.
 - `docs/ESTADO-ENTREGA.md`: relación entre la consigna y lo entregado.
-- `docs/capturas/`: evidencias de la interfaz funcionando.
+- `docs/capturas/`: evidencias locales y públicas de la interfaz.
+- `docs/video/FitLife-demostracion-final.webm`: video de entrega con textos explicativos.
+- `docs/PRUEBAS-PUBLICAS.json`: resultados de la comprobación sobre HTTPS.
 
 ## Referencias
 

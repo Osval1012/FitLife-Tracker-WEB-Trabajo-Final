@@ -1,7 +1,8 @@
 # Guion de presentación · 5 a 10 minutos
 
-La evidencia local muestra el funcionamiento del proyecto. Para la entrega final,
-repite el recorrido desde la URL HTTPS una vez desplegado.
+Guion de apoyo para una presentación oral. El video entregado combina grabación
+local y capturas públicas con textos; sus tiempos exactos están en video/capitulos.json.
+La aplicación ya está publicada en https://fitlife-tracker-ho8l.onrender.com.
 
 1. **0:00–0:40 · Presentación.** FitLife Tracker registra ejercicio, nutrición y
    sueño. Explica el problema y los colores heredados del diseño anterior.
@@ -17,5 +18,5 @@ repite el recorrido desde la URL HTTPS una vez desplegado.
    Muestra el esquema de cuatro tablas, las FK y una prueba de acceso rechazado.
 7. **5:15–6:00 · Móvil y pruebas.** Enseña el diseño móvil y las pruebas aprobadas.
 8. **6:00–7:00 · Publicación y cierre.** Abre la URL pública, identifica el
-   repositorio, demuestra el login en línea y concluye. Este último paso sigue
-   pendiente hasta que se creen las cuentas y se despliegue el proyecto.
+   repositorio, demuestra el login en línea y concluye. El despliegue público
+   y el acceso de evaluación están implementados y verificados.

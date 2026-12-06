@@ -1,34 +1,54 @@
 [
   {
-    "inicio_segundos": 159,
-    "titulo": "Descanso y seguimiento"
+    "inicio_segundos": 0,
+    "titulo": "Presentación"
   },
   {
-    "inicio_segundos": 179,
-    "titulo": "Metas personales"
+    "inicio_segundos": 12,
+    "titulo": "Recorrido local grabado"
   },
   {
-    "inicio_segundos": 199,
-    "titulo": "CRUD completo"
+    "inicio_segundos": 171,
+    "titulo": "FitLife ya está en internet"
+  },
+  {
+    "inicio_segundos": 187,
+    "titulo": "Crear un registro"
+  },
+  {
+    "inicio_segundos": 203,
+    "titulo": "Consultar el historial"
   },
   {
     "inicio_segundos": 219,
-    "titulo": "Frontend → API → PostgreSQL"
+    "titulo": "Editar los datos"
   },
   {
-    "inicio_segundos": 239,
-    "titulo": "Cuatro tablas relacionadas"
+    "inicio_segundos": 235,
+    "titulo": "Eliminar con confirmación"
   },
   {
-    "inicio_segundos": 259,
-    "titulo": "16 pruebas aprobadas"
+    "inicio_segundos": 251,
+    "titulo": "Alimentación y descanso"
   },
   {
-    "inicio_segundos": 279,
-    "titulo": "Una entrega organizada"
+    "inicio_segundos": 267,
+    "titulo": "Frontend, API y datos"
+  },
+  {
+    "inicio_segundos": 283,
+    "titulo": "La base de datos"
   },
   {
     "inicio_segundos": 299,
-    "titulo": "Siguiente paso: publicación"
+    "titulo": "Contrato de la API"
+  },
+  {
+    "inicio_segundos": 315,
+    "titulo": "Pruebas y entrega"
+  },
+  {
+    "inicio_segundos": 331,
+    "titulo": "Acceso para evaluación"
   }
 ]
