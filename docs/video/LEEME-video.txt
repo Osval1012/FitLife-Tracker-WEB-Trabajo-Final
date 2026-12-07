@@ -1,7 +1,9 @@
-VIDEO PRINCIPAL: FitLife-demostracion-final.mp4
-Grabación proporcionada por Osvaldo Cruz Ayala el 7 de diciembre de 2026.
-Duración aproximada: 6 minutos y 5 segundos. Contiene pista de audio.
-Muestra la aplicación publicada en https://fitlife-tracker-ho8l.onrender.com.
-Se redujo el tamaño mediante compresión de video, conservando la duración y el audio.
-Este archivo se incluye en el ZIP de Blackboard, no en el repositorio público.
-Los videos anteriores y sus capítulos se retiraron de la entrega.
+VIDEO DEMOSTRATIVO
+Archivo: FitLife-demostracion-final.mp4
+Autor: Osvaldo Cruz Ayala
+Fecha de grabación: 7 de diciembre de 2026
+Duración: aproximadamente 6 minutos y 5 segundos, con pista de audio.
+Aplicación: https://fitlife-tracker-ho8l.onrender.com
+
+La grabación se incluye en el paquete de Blackboard y puede abrirse con un
+reproductor compatible con MP4 (H.264 y AAC). No está alojada en GitHub.

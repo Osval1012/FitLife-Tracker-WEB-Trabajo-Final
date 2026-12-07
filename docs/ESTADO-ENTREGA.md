@@ -1,4 +1,4 @@
-# Estado de entrega · 6 de diciembre de 2026
+# Índice de evidencias · 7 de diciembre de 2026
 
 Autor: Osvaldo Cruz Ayala  
 Área: Ciencia en Computadoras  
@@ -22,14 +22,13 @@ Código: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 | Video | video/FitLife-demostracion-final.mp4 |
 | Acceso de evaluación | Cuenta creada; archivo privado separado del repositorio |
 
-El video fue sustituido el 7 de diciembre por la grabación del estudiante de la web pública (6:05, con pista de audio). Se incluye únicamente en el paquete de Blackboard. Los videos anteriores se retiraron de la entrega.
+El paquete de Blackboard incluye una grabación de la aplicación publicada, de 6:05 y con pista de audio. El video no está alojado en el repositorio público.
 
 ## Mantenimiento
 
 El plan gratuito de PostgreSQL dura 30 días desde el 5 de diciembre de 2026.
 El servidor gratuito puede tardar cerca de un minuto al salir de reposo.
-No se contrataron planes de pago. La evaluación debe realizarse antes del
-vencimiento o el propietario debe mantener/migrar el alojamiento.
+La disponibilidad de la base en el plan actual está limitada a ese período.
 
 ## Límites de la verificación
 

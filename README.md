@@ -6,42 +6,42 @@ Repositorio: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 
 Osvaldo Cruz Ayala · Ciencia en Computadoras · Profesora Milagros Donato
 
-Entrega revisada el 6 de diciembre de 2026.
+Entrega del 7 de diciembre de 2026.
 
 Aplicación Full-Stack de seguimiento personal de ejercicio, alimentación y sueño.
 Conserva el logo y la paleta del proyecto original: coral `#FF5F5F`,
 naranja `#FFA733`, crema `#FFE7C4` y gris `#333333`.
 
-## Ejecutar en tu computadora
+## Instalación y ejecución local
 
-Instala Node.js 22 o posterior. Abre una terminal en esta carpeta y ejecuta:
+Requisito: Node.js 22 o posterior. Desde la carpeta raíz del proyecto:
 
 ```bash
 npm ci
 npm start
 ```
 
-Abre http://localhost:3000 y pulsa **Crea una cuenta**. No hay una contraseña
-compartida ni usuarios precargados en el paquete. No se abre haciendo doble clic
-en index.html: el servidor debe estar funcionando.
+Acceso local: http://localhost:3000. La opción **Crea una cuenta** permite registrar
+un usuario. La base local comienza vacía. La aplicación requiere el servidor
+Express; abrir index.html directamente no ejecuta la API.
 
-En Windows también puedes ejecutar `Iniciar-FitLife.cmd`. La primera ejecución
-descarga las dependencias. Mantén abierta la terminal mientras utilizas el sitio.
+En Windows, `Iniciar-FitLife.cmd` instala las dependencias si es necesario e inicia
+el servidor. La terminal debe permanecer abierta durante la ejecución.
 
 Sin configuración adicional utiliza PostgreSQL embebido mediante PGlite y guarda
 los datos en `.data/database.tar`. Es un modo de desarrollo de un solo proceso:
 después de cada escritura confirmada se guarda una instantánea local. Para
 producción se exige un servidor PostgreSQL mediante `DATABASE_URL`.
 
-Si quieres conservar la sesión al reiniciar el servidor, copia `.env.example`
-a `.env` y sustituye `JWT_SECRET` por un valor aleatorio:
+Para mantener las sesiones entre reinicios, se configura un archivo `.env`
+a partir de `.env.example`, con un `JWT_SECRET` aleatorio y estable. Generación:
 
 ```bash
 node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
 ```
 
-Sin un secreto configurado, los datos se conservan pero debes iniciar sesión de
-nuevo después de reiniciar. No subas `.env` ni `.data` a GitHub.
+Sin un secreto estable, los datos se conservan, pero la sesión requiere un nuevo
+inicio después del reinicio. Los archivos `.env` y `.data` se excluyen de Git.
 
 ## Funciones
 
@@ -88,16 +88,16 @@ parametrizado, perfil, persistencia y cierre de sesión.
 También se verificó el flujo en Chrome a 1440 × 1050 y 390 × 844, sin errores
 JavaScript ni desbordamiento horizontal. Las capturas usan datos ilustrativos.
 GitHub Actions aprobó también la suite con PostgreSQL 17 y PGlite en entornos
-aislados. Consulta `docs/CI.md`. La API publicada también aprobó registro, sesión, validación y CRUD en los tres módulos el 5 de diciembre; evidencia en `docs/PRUEBAS-PUBLICAS.json`.
+aislados. La descripción de las pruebas está en `docs/CI.md`. La API publicada también aprobó registro, sesión, validación y CRUD en los tres módulos el 5 de diciembre; evidencia en `docs/PRUEBAS-PUBLICAS.json`.
 
-## Publicación completada
+## Despliegue y acceso de evaluación
 
 - Web: https://fitlife-tracker-ho8l.onrender.com
 - Repositorio: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 - Alojamiento: Render, servicio Node.js y PostgreSQL 18 en Oregon.
 - Configuración reproducible: `render.yaml`; `/api/health` comprueba conexión a la base.
 - El origen HTTPS se obtiene de `RENDER_EXTERNAL_URL`. Para un dominio propio,
-  establece `APP_ORIGIN`. Render genera `JWT_SECRET` y proporciona `DATABASE_URL`.
+  se configura `APP_ORIGIN`. Render genera `JWT_SECRET` y proporciona `DATABASE_URL`.
 - Evaluación: cuenta con datos ficticios; credenciales en archivo privado separado,
   nunca en GitHub. También se puede crear una cuenta desde la web.
 

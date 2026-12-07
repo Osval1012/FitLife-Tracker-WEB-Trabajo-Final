@@ -8,9 +8,9 @@ contenedor temporal de CI; no es una credencial de producción.
 
 Para ejecutar localmente: `npm ci` y `npm test`.
 
-Para probar contra un servidor PostgreSQL, configura `TEST_DATABASE_URL` con
+Para probar contra un servidor PostgreSQL, se configura `TEST_DATABASE_URL` con
 una base **vacía y exclusiva para pruebas** antes de ejecutar `npm test`.
-Nunca uses la base de datos de usuarios para ejecutar la suite.
+La suite requiere una base aislada; no debe ejecutarse contra la base de usuarios.
 
 La ejecución local del 3 de diciembre de 2026 aprobó las 18 pruebas.
 Los resultados en GitHub se consultan en la pestaña Actions del repositorio.
