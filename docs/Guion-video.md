@@ -1,7 +1,6 @@
 # Guion de presentación · 5 a 10 minutos
 
-Guion de apoyo para una presentación oral. El video entregado combina grabación
-local y capturas públicas con textos; sus tiempos exactos están en video/capitulos.json.
+Guion de apoyo opcional. El video entregado es la grabación del estudiante de 6:05; este guion no es una transcripción ni un índice exacto de esa grabación.
 La aplicación ya está publicada en https://fitlife-tracker-ho8l.onrender.com.
 
 1. **0:00–0:40 · Presentación.** FitLife Tracker registra ejercicio, nutrición y

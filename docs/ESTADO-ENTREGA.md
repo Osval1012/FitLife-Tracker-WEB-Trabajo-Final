@@ -19,11 +19,10 @@ Código: https://github.com/Osval1012/FitLife-Tracker-WEB-Trabajo-Final
 | Pruebas locales y CI | 22 pruebas; PGlite y PostgreSQL 17 aprobados |
 | Pruebas del despliegue público | PRUEBAS-PUBLICAS.json; capturas 10 a 16 |
 | Código publicado | GitHub, con historial original conservado |
-| Video | video/FitLife-demostracion-final.webm |
+| Video | video/FitLife-demostracion-final.mp4 |
 | Acceso de evaluación | Cuenta creada; archivo privado separado del repositorio |
 
-El video combina una grabación local original con capturas reales de la versión
-pública y explicación técnica; no tiene narración de voz. Los datos son ficticios.
+El video fue sustituido el 7 de diciembre por la grabación del estudiante de la web pública (6:05, con pista de audio). Se incluye únicamente en el paquete de Blackboard. Los videos anteriores se retiraron de la entrega.
 
 ## Mantenimiento
 

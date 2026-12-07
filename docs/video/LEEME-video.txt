@@ -1,7 +1,7 @@
-VIDEO DE ENTREGA: FitLife-demostracion-final.webm
-Duración: 347 segundos. Sin voz; incluye textos explicativos.
-Primera parte: grabación local original, identificada en pantalla.
-Segunda parte: capturas reales del despliegue público y explicación de CRUD,
-API, base de datos, pruebas y entrega. No es una grabación continua del sitio público.
-Sitio: https://fitlife-tracker-ho8l.onrender.com
-El video local anterior se conserva únicamente como antecedente.
+VIDEO PRINCIPAL: FitLife-demostracion-final.mp4
+Grabación proporcionada por Osvaldo Cruz Ayala el 7 de diciembre de 2026.
+Duración aproximada: 6 minutos y 5 segundos. Contiene pista de audio.
+Muestra la aplicación publicada en https://fitlife-tracker-ho8l.onrender.com.
+Se redujo el tamaño mediante compresión de video, conservando la duración y el audio.
+Este archivo se incluye en el ZIP de Blackboard, no en el repositorio público.
+Los videos anteriores y sus capítulos se retiraron de la entrega.

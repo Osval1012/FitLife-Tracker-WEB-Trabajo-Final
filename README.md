@@ -116,7 +116,7 @@ crear un Blueprint desde `render.yaml` y verificar `/api/health` y los flujos de
 - `docs/Documentacion-tecnica.pdf`: instalación, endpoints, datos y despliegue.
 - `docs/ESTADO-ENTREGA.md`: relación entre la consigna y lo entregado.
 - `docs/capturas/`: evidencias locales y públicas de la interfaz.
-- `docs/video/FitLife-demostracion-final.webm`: video de entrega con textos explicativos.
+- `docs/video/FitLife-demostracion-final.mp4`: grabación del estudiante de 6:05, incluida en el ZIP de Blackboard; no publicada en este repositorio.
 - `docs/PRUEBAS-PUBLICAS.json`: resultados de la comprobación sobre HTTPS.
 
 ## Referencias

@@ -6,3 +6,6 @@ node_modules/
 .data/
 *.log
 coverage/
+
+# Student recording is included only in the private Blackboard package.
+docs/video/FitLife-demostracion-final.mp4
